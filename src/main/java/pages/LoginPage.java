@@ -1,0 +1,68 @@
+package pages;
+
+
+
+import java.time.Duration;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import utils.ConfigProperties;
+import utils.SeleniumUtils;
+
+public class LoginPage {
+
+	WebDriver driver;
+	WebDriverWait wait;
+	ConfigProperties config;
+	SeleniumUtils su;
+
+	public LoginPage(WebDriver driver) {
+		this.driver = driver;
+		PageFactory.initElements(driver, this);
+		su = new SeleniumUtils(driver);
+		wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		config = new ConfigProperties();
+	}
+
+	@FindBy(xpath="//a[contains(@href,'login')]")
+	WebElement loginButton;
+
+	@FindBy(id="email")
+	WebElement email;
+
+	@FindBy(name="password")
+	WebElement password;
+
+	@FindBy(xpath="//button[@type='submit']")
+	WebElement loginBtn;
+
+	public void clickLoginButton() {
+		su.click(loginButton);
+	}
+
+	public void enterEmail() {
+		wait.until(ExpectedConditions.visibilityOf(email))
+		    .sendKeys(config.getEmail());
+	}
+
+	public void enterPassword() {
+		wait.until(ExpectedConditions.visibilityOf(password))
+		    .sendKeys(config.getPassword());
+	}
+
+	public void clickLogin() {
+		wait.until(ExpectedConditions.elementToBeClickable(loginBtn)).click();
+	}
+
+	public void login() {
+		clickLoginButton();
+		enterEmail();
+		enterPassword();
+		clickLogin();
+	}
+}
